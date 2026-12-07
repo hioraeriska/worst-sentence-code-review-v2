@@ -1,13 +1,17 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import * as fs from "node:fs";
+import * as path from "node:path";
 
-const opening = "You force-pushed to main at 4:58 on a Friday,";
-const middle = " and the only message in the deploy channel since then is";
+const bits: string[] = [
+  "You force-",
+  "pushed to main at ",
+  "4:58 on a Friday, and the ",
+  "only message in the deploy ",
+  "channel since then is ",
+  "Sarah typing 'wait'.",
+];
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
+const outRoot = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+fs.mkdirSync(outRoot, { recursive: true });
 
-const closing = " Sarah typing 'wait'.";
-const sentence = [opening, middle, closing].join("");
-
-writeFileSync(join(outDir, "entry.txt"), sentence + "\n");
+const line = bits.join("");
+fs.writeFileSync(path.join(outRoot, "entry.txt"), line + "\n");
